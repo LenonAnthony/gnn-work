@@ -1,0 +1,56 @@
+# Próximos passos do grupo
+
+Este arquivo reúne sugestões para Silas e William continuarem o trabalho. A primeira versão já tem o pipeline completo, com o grafo KCRG, os baselines, o MLP, duas GraphSAGE e o controle sem arestas, e os resultados estão no README. Faltam duas frentes que deixam o trabalho mais completo e que podem andar em paralelo. Uma delas treina e compara mais duas arquiteturas de GNN, e a outra monta um site em que dá para ver a busca acontecendo e entender o que o grafo acrescenta. Uma divisão possível é Silas ficar com os modelos e William com o site, mas vocês podem combinar de outro jeito.
+
+## Antes de começar
+
+O grafo, as features e os checkpoints não estão no repositório, porque são gerados a partir do PictoInstruct, que só existe na máquina do Lenon. Peçam a ele a pasta `data/`, com `graph.json`, `features_labse.npy` e `features_serafim.npy` (cerca de 86 MB), e os quatro arquivos `outputs/*_seed3407.pt` (cerca de 25 MB). Depois de copiar, dá para conferir se vieram inteiros comparando a saída de `sha256sum data/*` com os hashes guardados em `data/manifest.json`.
+
+```bash
+uv sync
+uv run python -m gnn.run --seeds 3407 --max-epochs 2 --output outputs/teste
+```
+
+O segundo comando é só um teste rápido de que tudo roda. Ele grava em `outputs/teste` para não sobrescrever os resultados versionados, e a pasta pode ser apagada depois. A execução completa, com três seeds, leva cerca de 40 minutos em CPU.
+
+## Frente 1: duas novas GNNs
+
+Tudo acontece em `gnn/run.py`. Cada modelo treinado é uma classe cujo `forward(x, edge_index)` devolve embeddings normalizados de dimensão 256, e cada um tem uma chave no dicionário `TRAINED`. Para incluir um modelo novo, basta criar a classe, acrescentar a chave em `TRAINED` e trocar a linha de `train()` que hoje escolhe entre `MLP` e `GraphSAGE` por uma que também construa o modelo novo. A seleção do modelo principal, feita na linha `gnn = max(...)` de `main()`, compara só as duas GraphSAGE e precisa passar a incluir os novos. O resto do protocolo deve ficar igual, ou seja, as mesmas features, a mesma perda InfoNCE com os mesmos negativos e a mesma temperatura, a mesma parada antecipada e as mesmas três seeds. É isso que permite dizer que uma diferença vem da arquitetura.
+
+A GAT (`GATConv` do PyTorch Geometric) é a candidata mais natural, porque troca a média da GraphSAGE por uma atenção que aprende quanto cada vizinho deve pesar. No KCRG isso pode fazer diferença, já que um conceito costuma estar ligado a categorias bem genéricas e a outras bem específicas, e na média todas contam o mesmo. Com quatro cabeças, a dimensão se mantém usando `heads=4` e `concat=False` na última camada.
+
+A segunda pode ser uma R-GCN (`RGCNConv`), que trata cada tipo de aresta com pesos próprios. O tipo sai do tipo dos dois nós nas pontas, que está em `graph["kinds"]`, e o grafo tem cinco tipos.
+
+| Tipo de aresta | Arestas |
+| --- | ---: |
+| conceito com tag | 25.057 |
+| conceito com categoria | 18.081 |
+| categoria com tag | 5.247 |
+| categoria com categoria | 2.822 |
+| tag com tag | 1.928 |
+
+Outra opção, mais simples de implementar, é uma GCN (`GCNConv`) que use os pesos das arestas. O `graph.json` traz em `edge_weights` um peso entre 1 e 591 para cada aresta, e nenhum modelo usa esses pesos hoje, o que aparece como limitação no README. Como os valores são muito desiguais, vale passar `log1p` do peso como `edge_weight`. Qualquer par entre essas três opções serve, desde que o grupo explique por que escolheu.
+
+Na primeira versão, a ligação residual foi o que mais separou as duas GraphSAGE, com MRR de 0,609 contra 0,573. Por isso vale treinar os modelos novos com a mesma ligação residual, somando à saída a projeção `skip` da representação inicial do nó. Sem ela, uma GAT que perca para a GraphSAGE residual pode estar perdendo pela falta do residual, e não pela atenção.
+
+Os números novos entram na tabela do README, com média e desvio de três seeds. A escolha do melhor modelo continua sendo pelo MRR no desenvolvimento, e o teste só é olhado no fim, sem voltar para ajustar hiperparâmetros depois de ver o resultado. A função `compare()` já faz o bootstrap pareado entre dois métodos, e as comparações que interessam são cada modelo novo contra a GraphSAGE residual, contra o controle sem arestas e contra o cosseno Serafim. O README registra que duas execuções em CPU com as mesmas seeds chegaram a variar 0,027 no Hits@10 difícil, então diferenças desse tamanho entre GNNs não devem ser apresentadas como vitória de uma sobre a outra. Os resultados também precisam ir para os slides, numa tabela como a atual e com um slide curto sobre cada arquitetura.
+
+## Frente 2: site para ver a busca
+
+A ideia é que a pessoa digite um conceito e veja, lado a lado, as dez recomendações do cosseno Serafim, do MLP, do controle sem arestas e da GraphSAGE residual. É essa comparação que mostra para que serve o grafo. O Serafim tende a trazer rótulos parecidos na escrita, enquanto a GNN traz itens que dividem categorias e tags com a consulta, como em “tossir”, que leva a “vomitar” e “arranhar”. Como a ARASAAC tem conceitos diferentes com o mesmo nome, a busca precisa mostrar alguma informação junto do rótulo, como a primeira categoria, para a pessoa escolher o conceito certo.
+
+Um backend pequeno em FastAPI resolve. Na inicialização, ele cria o `Setup()` de `gnn/run.py`, carrega os checkpoints com `torch.load` e `load_state_dict` e calcula de uma vez os embeddings de todos os nós. São 11.865 vetores de 256 dimensões, então cada busca é um produto de matrizes que leva milissegundos em CPU, sem precisar de GPU. Para o Serafim, o score é o produto das features `setup.text["serafim"]`, como em `baselines()`. A função `examples()` de `run.py` já faz essa mesma busca para oito conceitos e serve de ponto de partida.
+
+O que deixa o site interessante é mostrar por que a GNN recomendou cada item. Para cada par entre consulta e recomendação, o backend pode listar as categorias e tags que os dois têm em comum no grafo, a partir de `graph["edges"]` e `graph["kinds"]`. Os nomes das categorias e tags estão em inglês, como vêm da ARASAAC. A tela deve deixar claro que isso é o caminho no grafo que liga os dois conceitos, e não uma explicação de como o modelo decidiu por dentro.
+
+Duas marcações ajudam a ler os resultados. A primeira indica quais recomendações são parceiras de synset, que é a referência silver usada nas métricas e está em `setup.partners`. A segunda mostra em que partição está o conceito buscado, porque os conceitos de otimização foram vistos no treino e tendem a ter resultados melhores que os de teste. Também vale juntar os rótulos idênticos numa linha só, já que hoje eles aparecem repetidos, como “hóquei, hóquei” e “padel, padel” nas recomendações de futebol.
+
+Para ficar mais perto de uma prancha de CAA, o site pode mostrar a imagem de cada pictograma. O `graph.json` não guarda o número do pictograma na ARASAAC, mas o arquivo `generation_concepts.jsonl` do PictoInstruct, que o `gnn.data` já lê, tem o campo `pictogram_ids` para cada `concept_id`. O Lenon pode exportar esse mapeamento num arquivo pequeno, e a imagem sai de `https://static.arasaac.org/pictograms/<id>/<id>_300.png`. Os pictogramas são de Sergio Palao para a ARASAAC (Governo de Aragão), sob licença CC BY-NC-SA, e esse crédito precisa aparecer no site.
+
+O visual pode seguir o front do slm-work, que fica na pasta `web/` daquele repositório, para os dois trabalhos ficarem parecidos na apresentação. Com o site pronto, dá ainda para fazer uma avaliação pequena entre vocês, escolhendo uns 30 conceitos de teste e marcando quais recomendações fazem sentido sem saber qual modelo gerou cada lista. Isso enriquece a discussão, mas não substitui uma avaliação com profissionais de CAA e deve ser apresentado assim.
+
+## Cuidados
+
+Compartilhar um synset é um sinal aproximado de proximidade, e não um julgamento profissional sobre quais pictogramas devem aparecer juntos. Por isso, nem os modelos novos nem o site devem ser apresentados como validados para uso em CAA. O grafo também é usado de forma transdutiva, com os conceitos de teste participando da passagem de mensagens, e isso vale igualmente para as arquiteturas novas.
+
+Cada frente pode ficar numa branch própria, com pull request para a `main`. A pasta `data/`, os checkpoints e os caches já estão no `.gitignore` e não devem entrar no repositório. As mensagens de commit seguem o padrão convencional numa linha só, como `feat: adiciona GAT residual à comparação`.
