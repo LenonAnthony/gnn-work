@@ -58,7 +58,7 @@ uv run python -m gnn.data   # monta data/graph.json e as features (CPU)
 uv run python -m gnn.run    # baselines, MLP, controle e GraphSAGE; grava outputs/
 ```
 
-Tudo roda em CPU. O `gnn.data` lê o PictoInstruct, cujo caminho pode ser trocado pela variável `PICTOINSTRUCT_ROOT`, e baixa os encoders nas revisões fixadas em `gnn/data.py`. O grafo e as features não estão no repositório. O `data/manifest.json` guarda os hashes das fontes e dos arquivos gerados, e `outputs/results.json`, `outputs/examples.json` e `outputs/training_log.json` estão versionados.
+Tudo roda em CPU. O `gnn.data` lê o PictoInstruct, cujo caminho pode ser trocado pela variável `PICTOINSTRUCT_ROOT`, e baixa os encoders nas revisões fixadas em `gnn/data.py`. O grafo, as features e os checkpoints não estão no repositório. Os membros do grupo baixam esses arquivos do dataset privado `gnn-group/gnn-work-dados`, no Hugging Face, como descrito em `PROXIMOS_PASSOS.md`. O `data/manifest.json` guarda os hashes das fontes e dos arquivos gerados, e `outputs/results.json`, `outputs/examples.json` e `outputs/training_log.json` estão versionados.
 
 ## Resultados
 

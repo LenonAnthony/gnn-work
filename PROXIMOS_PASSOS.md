@@ -4,14 +4,22 @@ Este arquivo reúne sugestões para Silas e William continuarem o trabalho. A pr
 
 ## Antes de começar
 
-O grafo, as features e os checkpoints não estão no repositório, porque são gerados a partir do PictoInstruct, que só existe na máquina do Lenon. Peçam a ele a pasta `data/`, com `graph.json`, `features_labse.npy` e `features_serafim.npy` (cerca de 86 MB), e os quatro arquivos `outputs/*_seed3407.pt` (cerca de 25 MB). Depois de copiar, dá para conferir se vieram inteiros comparando a saída de `sha256sum data/*` com os hashes guardados em `data/manifest.json`.
+O grafo, as features e os checkpoints não estão no repositório, porque são gerados a partir do PictoInstruct, que só existe na máquina do Lenon. Eles ficam no dataset privado `gnn-group/gnn-work-dados`, no Hugging Face, que só os membros da organização `gnn-group` conseguem baixar. O passo a passo é este.
+
+1. Criem uma conta em https://huggingface.co e mandem o nome de usuário para o Lenon, que faz o convite para a organização `gnn-group` com o papel `read`. O convite chega por e-mail e nas notificações do site, e precisa ser aceito.
+2. Gerem um token em https://huggingface.co/settings/tokens com o tipo `Read`, que já dá acesso aos repositórios privados das organizações de que vocês fazem parte. Se preferirem um token `Fine-grained`, é preciso escolher a `gnn-group` na parte de organizações e marcar a leitura dos repositórios, senão o download dá erro 403.
+3. Na raiz do repositório, criem um arquivo `.env` com a linha `HF_TOKEN=` seguida do token. Esse arquivo já está no `.gitignore` e não deve ir para o repositório, porque o token dá acesso aos dados.
+4. Instalem o ambiente e baixem os arquivos com os dois primeiros comandos abaixo. O download coloca em `data/` o `graph.json`, o `features_labse.npy` e o `features_serafim.npy` (cerca de 86 MB), e em `outputs/` os quatro checkpoints `*_seed3407.pt` (cerca de 25 MB). O `--include` evita que o `.gitattributes` do Hugging Face venha junto para a raiz do projeto.
+5. Confiram se os arquivos vieram inteiros com `sha256sum data/*`. Os hashes do grafo e das duas features precisam ser iguais aos guardados em `data/manifest.json`, na parte `outputs`.
+6. Rodem o terceiro comando, que é só um teste rápido de que tudo funciona. Ele grava em `outputs/teste` para não sobrescrever os resultados versionados, e a pasta pode ser apagada depois. A execução completa, com três seeds, leva cerca de 40 minutos em CPU.
 
 ```bash
 uv sync
+uv run --env-file .env hf download gnn-group/gnn-work-dados --repo-type dataset --local-dir . --include "data/*" --include "outputs/*"
 uv run python -m gnn.run --seeds 3407 --max-epochs 2 --output outputs/teste
 ```
 
-O segundo comando é só um teste rápido de que tudo roda. Ele grava em `outputs/teste` para não sobrescrever os resultados versionados, e a pasta pode ser apagada depois. A execução completa, com três seeds, leva cerca de 40 minutos em CPU.
+Quem treinar um modelo novo e quiser deixar o checkpoint disponível para o outro precisa pedir ao Lenon o papel `write` na organização e usar um token com escrita. O envio usa um comando parecido com o do download, como em `uv run --env-file .env hf upload gnn-group/gnn-work-dados outputs/gat_residual_seed3407.pt outputs/gat_residual_seed3407.pt --type dataset`. O código e os resultados em JSON continuam indo pelo GitHub.
 
 ## Frente 1: duas novas GNNs
 
