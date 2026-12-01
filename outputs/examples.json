@@ -14,13 +14,13 @@
       "fazer xixi",
       "cortar",
       "tesoura",
-      "pendurar"
+      "caçar"
     ],
     "Adamic-Adar (KCRG, 2 saltos)": [
-      "apicultora",
+      "favo",
       "loja de apicultura",
       "favo",
-      "favo",
+      "apicultora",
       "apicultor"
     ],
     "Cosseno LaBSE": [
@@ -40,30 +40,44 @@
     "MLP (texto, sem grafo)": [
       "mosca",
       "águia",
-      "gaivota",
       "avestruz",
-      "andorinha"
+      "andorinha",
+      "gaivota"
     ],
     "GraphSAGE (texto + KCRG)": [
-      "larva",
       "insetos",
-      "pulga",
-      "minhoca",
-      "piolho"
+      "larva",
+      "mosca",
+      "lobo",
+      "lagarta"
     ],
     "GraphSAGE residual (texto + KCRG)": [
       "formiga",
-      "mosca",
-      "colibri",
-      "águia",
-      "borboleta"
-    ],
-    "GraphSAGE residual sem arestas (controle)": [
       "formigueiro",
       "mosca",
-      "formiga",
-      "águia",
+      "andorinha",
       "gazela"
+    ],
+    "GraphSAGE residual sem arestas (controle)": [
+      "mosca",
+      "formigueiro",
+      "gnomo",
+      "formiga",
+      "águia"
+    ],
+    "GAT residual (texto + KCRG)": [
+      "águia",
+      "ouriço",
+      "formiga",
+      "pássaro",
+      "gaivota"
+    ],
+    "GCN residual com pesos (texto + KCRG ponderado)": [
+      "borboleta",
+      "mosca",
+      "marmota",
+      "águia",
+      "gaivota"
     ]
   },
   "tossir": {
@@ -85,14 +99,14 @@
       "fazer xixi",
       "cortar",
       "tesoura",
-      "pendurar"
+      "caçar"
     ],
     "Adamic-Adar (KCRG, 2 saltos)": [
-      "dor de garganta",
       "dor no peito",
-      "fazer teste rápido",
+      "dor de garganta",
       "menina com viseira",
-      "ambulância"
+      "ambulância",
+      "distância de segurança"
     ],
     "Cosseno LaBSE": [
       "tosse",
@@ -117,24 +131,38 @@
     ],
     "GraphSAGE (texto + KCRG)": [
       "tosse",
-      "espernear",
-      "espernear",
-      "rugir",
-      "vomitar"
+      "vomitar",
+      "tossir no lenço",
+      "tossir na cara",
+      "inalar"
     ],
     "GraphSAGE residual (texto + KCRG)": [
       "tosse",
-      "tossir no lenço",
-      "vomitar",
-      "latir",
-      "arranhar"
+      "cuspir",
+      "espirrar",
+      "tossir na cara",
+      "tossir no lenço"
     ],
     "GraphSAGE residual sem arestas (controle)": [
       "tosse",
       "inalar",
-      "assoar o nariz",
-      "mugir",
-      "vomitar"
+      "vomitar",
+      "cuspir",
+      "grunhir"
+    ],
+    "GAT residual (texto + KCRG)": [
+      "tosse",
+      "espirrar",
+      "espirrar",
+      "espirrar",
+      "mugir"
+    ],
+    "GCN residual com pesos (texto + KCRG ponderado)": [
+      "tosse",
+      "espirrar",
+      "espirrar",
+      "espirrar",
+      "tossir no lenço"
     ]
   },
   "escola": {
@@ -160,14 +188,14 @@
       "fazer xixi",
       "cortar",
       "tesoura",
-      "pendurar"
+      "caçar"
     ],
     "Adamic-Adar (KCRG, 2 saltos)": [
       "escola de educação especial",
-      "locomover-se",
-      "universidade",
+      "auto-escola",
       "voltar da escola",
-      "auto-escola"
+      "universidade",
+      "locomover-se"
     ],
     "Cosseno LaBSE": [
       "escola",
@@ -193,23 +221,37 @@
     "GraphSAGE (texto + KCRG)": [
       "escola",
       "escola",
-      "escola bilingue",
-      "escola de educação especial",
-      "escola secundária"
+      "escola de inglês",
+      "escola de línguas",
+      "escola de famílias"
     ],
     "GraphSAGE residual (texto + KCRG)": [
       "escola",
       "escola",
       "escola secundária",
-      "escola bilingue",
-      "escola de inglês"
+      "escola de inglês",
+      "escola de línguas"
     ],
     "GraphSAGE residual sem arestas (controle)": [
       "escola",
       "escola",
+      "escola bilingue",
+      "escola secundária",
+      "escola de inglês"
+    ],
+    "GAT residual (texto + KCRG)": [
+      "escola",
+      "escola",
+      "escola bilingue",
       "escola de educação especial",
-      "escola de inglês",
-      "escola bilingue"
+      "escola secundária"
+    ],
+    "GCN residual com pesos (texto + KCRG ponderado)": [
+      "escola",
+      "escola",
+      "escola bilingue",
+      "escola de famílias",
+      "escola secundária"
     ]
   },
   "cachorro": {
@@ -227,13 +269,13 @@
       "fazer xixi",
       "cortar",
       "tesoura",
-      "pendurar"
+      "caçar"
     ],
     "Adamic-Adar (KCRG, 2 saltos)": [
-      "alimentar",
-      "associação protetora dos animais",
       "comida para cães",
+      "associação protetora dos animais",
       "alimentar o cachorro",
+      "alimentar",
       "criar"
     ],
     "Cosseno LaBSE": [
@@ -255,28 +297,42 @@
       "cão",
       "caninos",
       "animais",
-      "gatinho"
+      "animal"
     ],
     "GraphSAGE (texto + KCRG)": [
       "cachorro",
       "cão",
       "gatinho",
-      "alimentar o cachorro",
-      "tosar"
+      "comida para gatos",
+      "gato"
     ],
     "GraphSAGE residual (texto + KCRG)": [
       "cachorro",
       "cão",
       "gatinho",
-      "casinha para cães",
+      "gato doméstico",
       "comida para cães"
     ],
     "GraphSAGE residual sem arestas (controle)": [
       "cachorro",
       "cão",
       "gatinho",
-      "animais",
-      "parque de cães"
+      "parque de cães",
+      "parque para cães"
+    ],
+    "GAT residual (texto + KCRG)": [
+      "cachorro",
+      "cão",
+      "gatinho",
+      "pelo de animal",
+      "animais"
+    ],
+    "GCN residual com pesos (texto + KCRG ponderado)": [
+      "cachorro",
+      "cão",
+      "caninos",
+      "profissional de tosa de cães",
+      "animais"
     ]
   },
   "água": {
@@ -294,14 +350,14 @@
       "fazer xixi",
       "cortar",
       "tesoura",
-      "pendurar"
+      "caçar"
     ],
     "Adamic-Adar (KCRG, 2 saltos)": [
-      "limonada",
-      "Coca-Cola",
       "laranjada",
+      "Coca-Cola",
       "café",
-      "leite com chocolate"
+      "leite com chocolate",
+      "limonada"
     ],
     "Cosseno LaBSE": [
       "água-viva",
@@ -319,31 +375,45 @@
     ],
     "MLP (texto, sem grafo)": [
       "água com gás",
-      "água potável",
       "água-viva",
-      "água doce",
-      "Água com gás"
+      "água potável",
+      "Água com gás",
+      "água doce"
     ],
     "GraphSAGE (texto + KCRG)": [
-      "Água com gás",
-      "água com gás",
       "água salgada",
+      "água com gás",
+      "Água com gás",
       "água doce",
-      "água potável"
+      "copo de água"
     ],
     "GraphSAGE residual (texto + KCRG)": [
       "água com gás",
       "Água com gás",
       "água doce",
-      "água salgada",
-      "água benta"
+      "copo de água",
+      "água salgada"
     ],
     "GraphSAGE residual sem arestas (controle)": [
-      "água oxigenada",
-      "água oxigenada",
       "água benta",
+      "água doce",
+      "água oxigenada",
+      "água oxigenada",
+      "Água com gás"
+    ],
+    "GAT residual (texto + KCRG)": [
+      "água doce",
       "água com gás",
-      "água potável"
+      "Água com gás",
+      "copo de água",
+      "água salgada"
+    ],
+    "GCN residual com pesos (texto + KCRG ponderado)": [
+      "água com gás",
+      "água doce",
+      "Água com gás",
+      "copo de água",
+      "água salgada"
     ]
   },
   "dentista": {
@@ -364,14 +434,14 @@
       "fazer xixi",
       "cortar",
       "tesoura",
-      "pendurar"
+      "caçar"
     ],
     "Adamic-Adar (KCRG, 2 saltos)": [
-      "dentista",
       "odontologia",
-      "enfermeiro",
+      "dentista",
       "médica de reabilitação",
-      "médico de família"
+      "médico de família",
+      "cirurgiã plástico"
     ],
     "Cosseno LaBSE": [
       "dentista",
@@ -389,31 +459,45 @@
     ],
     "MLP (texto, sem grafo)": [
       "dentista",
-      "odontologia",
       "clínica dentária",
+      "odontologia",
       "médico otorrinolaringologista",
       "explorador dentário"
     ],
     "GraphSAGE (texto + KCRG)": [
       "dentista",
       "odontologia",
-      "oncologista",
-      "clínica dentária",
-      "cirurgião plástico"
+      "cirurgião plástico",
+      "cirurgião plástico",
+      "oculista"
     ],
     "GraphSAGE residual (texto + KCRG)": [
       "dentista",
       "odontologia",
-      "clínica dentária",
-      "dentadura",
-      "higiene dental"
+      "explorador dentário",
+      "médica otorrinolaringologista",
+      "espelho dentário"
     ],
     "GraphSAGE residual sem arestas (controle)": [
       "dentista",
+      "odontologia",
       "clínica dentária",
       "explorador dentário",
-      "odontologia",
       "espelho dentário"
+    ],
+    "GAT residual (texto + KCRG)": [
+      "dentista",
+      "odontologia",
+      "clínica dentária",
+      "higiene dental",
+      "dentadura"
+    ],
+    "GCN residual com pesos (texto + KCRG ponderado)": [
+      "dentista",
+      "odontologia",
+      "clínica dentária",
+      "médica otorrinolaringologista",
+      "médico otorrinolaringologista"
     ]
   },
   "chorar": {
@@ -433,11 +517,11 @@
       "fazer xixi",
       "cortar",
       "tesoura",
-      "pendurar"
+      "caçar"
     ],
     "Adamic-Adar (KCRG, 2 saltos)": [
-      "perguntar",
       "responder",
+      "perguntar",
       "falar",
       "falar",
       "pensar"
@@ -460,29 +544,43 @@
       "choro",
       "tossir no lenço",
       "murchar",
-      "tossir",
-      "murcho"
+      "murcho",
+      "tossir"
     ],
     "GraphSAGE (texto + KCRG)": [
-      "gargalhar",
       "rir",
       "rir",
-      "bocejar",
-      "bochecha"
+      "choro",
+      "sussurrar",
+      "imitar"
     ],
     "GraphSAGE residual (texto + KCRG)": [
       "choro",
-      "lágrima",
-      "sussurrar",
       "gritar",
-      "gritar"
+      "gritar",
+      "grito",
+      "sussurrar"
     ],
     "GraphSAGE residual sem arestas (controle)": [
       "choro",
       "lágrima",
       "murchar",
+      "zurrar",
+      "vomitar"
+    ],
+    "GAT residual (texto + KCRG)": [
+      "choro",
+      "lágrima",
+      "cuspir",
+      "vomitar",
+      "arrotar"
+    ],
+    "GCN residual com pesos (texto + KCRG ponderado)": [
+      "choro",
       "sussurrar",
-      "zurrar"
+      "gritar",
+      "gritar",
+      "lágrima"
     ]
   },
   "futebol": {
@@ -502,14 +600,14 @@
       "fazer xixi",
       "cortar",
       "tesoura",
-      "pendurar"
+      "caçar"
     ],
     "Adamic-Adar (KCRG, 2 saltos)": [
       "futebol",
       "apanhar a bola",
-      "cartão vermelho",
       "treinador",
-      "chuteiras"
+      "chuteiras",
+      "cartão vermelho"
     ],
     "Cosseno LaBSE": [
       "futebol",
@@ -534,24 +632,38 @@
     ],
     "GraphSAGE (texto + KCRG)": [
       "futebol",
-      "hóquei",
-      "hóquei",
-      "jogar basquetebol",
-      "jogar xadrez"
+      "campo de futebol",
+      "equipe de basquete",
+      "golfe",
+      "campo de futebol"
     ],
     "GraphSAGE residual (texto + KCRG)": [
       "futebol",
-      "hóquei",
-      "hóquei",
+      "campo de futebol",
+      "campo de futebol",
       "padel",
       "padel"
     ],
     "GraphSAGE residual sem arestas (controle)": [
       "futebol",
+      "hóquei",
+      "hóquei",
       "jogar futebol",
-      "padel",
-      "padel",
-      "hóquei"
+      "jogar xadrez"
+    ],
+    "GAT residual (texto + KCRG)": [
+      "futebol",
+      "hóquei",
+      "hóquei",
+      "jogar futebol",
+      "jogar xadrez"
+    ],
+    "GCN residual com pesos (texto + KCRG ponderado)": [
+      "futebol",
+      "jogar futebol",
+      "hóquei",
+      "hóquei",
+      "padel"
     ]
   }
 }
